@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Amazon KDP Paperback Royalty and 50%-Trap Profit Calculator | 2 Broke Yoopers</title>
+<meta name="description" content="Free Amazon KDP US paperback print cost, direct royalty, Expanded Distribution, and $9.98 vs $9.99 50%-trap profit calculator. 100% private in your browser.">
+<style>
+:root {
+  --ground: #E9EEF5;
+  --paper: #FFFFFF;
+  --ink: #1C2430;
+  --ink-soft: #4A5566;
+  --blue: #2B5DA8;
+  --blue-faint: #DCE7F7;
+  --red: #B82621;
+  --red-faint: #FBE9E8;
+  --amber: #8F5808;
+  --amber-faint: #FDF3E1;
+  --pine: #245B40;
+  --pine-faint: #DDEDE4;
+  --line: #CBD6E4;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #141A22;
+    --paper: #1D2530;
+    --ink: #EDF1F6;
+    --ink-soft: #B2BDCC;
+    --blue: #83AEEC;
+    --blue-faint: #25344A;
+    --red: #F4837C;
+    --red-faint: #3A2022;
+    --amber: #E9B45A;
+    --amber-faint: #382B16;
+    --pine: #7CC59F;
+    --pine-faint: #1C3528;
+    --line: #324052;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.05rem/1.6 var(--serif);
+}
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.1rem 3.25rem;
+}
+.home {
+  font: 600 .92rem/1.4 var(--sans);
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.15rem;
+}
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+h1 {
+  font: 700 clamp(1.95rem, 5.2vw, 2.85rem)/1.1 var(--serif);
+  margin: 0 0 .85rem;
+  letter-spacing: -0.015em;
+}
+.lede {
+  font: 400 1.12rem/1.6 var(--serif);
+  color: var(--ink-soft);
+  margin: 0 0 1.4rem;
+  max-width: 42rem;
+}
+h2 {
+  font: 700 1.3rem/1.3 var(--serif);
+  margin: 2rem 0 .75rem;
+}
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin: 0 0 1rem;
+  font: 600 .88rem/1.3 var(--sans);
+  color: var(--ink-soft);
+}
+.preset-btn {
+  background: var(--paper);
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
+  border-radius: 4px;
+  padding: .45rem .75rem;
+  font: 600 .88rem/1.2 var(--sans);
+  cursor: pointer;
+}
+.preset-btn:hover { background: var(--blue-faint); }
+
+form.sheet {
+  background: var(--paper);
+  padding: 1.5rem 1.35rem;
+  border-top: 5px solid var(--blue);
+  border-radius: 4px;
+  display: grid;
+  gap: 1.15rem 1.25rem;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  font: 400 .96rem/1.45 var(--sans);
+  min-width: 0;
+}
+.field.wide { grid-column: 1 / -1; }
+.field label {
+  font-weight: 700;
+  color: var(--ink);
+}
+.field small { color: var(--ink-soft); }
+select, input[type="number"] {
+  font: 400 1.05rem/1.3 var(--sans);
+  color: var(--ink);
+  background: var(--ground);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  padding: .72rem .8rem;
+  width: 100%;
+  min-height: 3rem;
+}
+.price-wrap {
+  position: relative;
+}
+.price-wrap span {
+  position: absolute;
+  left: .85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 700 1.05rem/1 var(--sans);
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+.price-wrap input { padding-left: 1.75rem; }
+
+#result { margin-top: 1.75rem; }
+.proof {
+  background: var(--paper);
+  padding: 1.6rem 1.35rem;
+  border-top: 5px solid var(--pine);
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+}
+.proof.trap-border { border-top-color: var(--red); }
+
+.trap-alert {
+  background: var(--red-faint);
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  padding: 1.05rem 1.15rem;
+  margin: 0 0 1.35rem;
+  font: 400 .98rem/1.5 var(--sans);
+}
+.trap-alert strong.trap-title {
+  display: block;
+  color: var(--red);
+  font-size: 1.1rem;
+  margin-bottom: .35rem;
+}
+.trap-alert p { margin: 0 0 .5rem; }
+.trap-alert p:last-child { margin-bottom: 0; }
+
+.ok-alert {
+  background: var(--pine-faint);
+  border-left: 5px solid var(--pine);
+  border-radius: 4px;
+  padding: .85rem 1.05rem;
+  margin: 0 0 1.35rem;
+  font: 400 .96rem/1.45 var(--sans);
+}
+.ok-alert strong { color: var(--pine); }
+
+.warn-note {
+  background: var(--amber-faint);
+  border-left: 4px solid var(--amber);
+  padding: .75rem 1rem;
+  border-radius: 4px;
+  margin: 0 0 1.15rem;
+  font: 400 .95rem/1.45 var(--sans);
+}
+.warn-note.stop {
+  background: var(--red-faint);
+  border-left-color: var(--red);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .85rem;
+  margin: 0 0 1.35rem;
+}
+.kpi {
+  background: var(--ground);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  padding: .85rem .9rem;
+  font-family: var(--sans);
+}
+.kpi.highlight {
+  background: var(--pine-faint);
+  border-color: var(--pine);
+}
+.kpi.danger {
+  background: var(--red-faint);
+  border-color: var(--red);
+}
+.kpi-label {
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  margin-bottom: .25rem;
+}
+.kpi-val {
+  font: 800 1.55rem/1.15 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.kpi.highlight .kpi-val { color: var(--pine); }
+.kpi.danger .kpi-val { color: var(--red); }
+.kpi-sub {
+  font-size: .82rem;
+  color: var(--ink-soft);
+  margin-top: .2rem;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0 0 1.4rem;
+  font-family: var(--sans);
+}
+.cmp-card {
+  border: 2px solid var(--line);
+  border-radius: 5px;
+  padding: 1rem 1.1rem;
+  background: var(--ground);
+}
+.cmp-card.bad {
+  border-color: var(--red);
+  background: var(--red-faint);
+}
+.cmp-card.good {
+  border-color: var(--pine);
+  background: var(--pine-faint);
+}
+.cmp-kicker {
+  font-size: .8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin: 0 0 .35rem;
+}
+.cmp-card.bad .cmp-kicker { color: var(--red); }
+.cmp-card.good .cmp-kicker { color: var(--pine); }
+.cmp-big {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0 0 .35rem;
+  font-variant-numeric: tabular-nums;
+}
+.cmp-list {
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0 0;
+  font-size: .92rem;
+}
+.cmp-list li {
+  padding: .22rem 0;
+  border-top: 1px solid rgba(0, 0, 0, .08);
+}
+.btn-jump {
+  display: inline-block;
+  margin-top: .7rem;
+  background: var(--pine);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 4px;
+  padding: .65rem 1rem;
+  font: 700 .92rem/1.1 var(--sans);
+  cursor: pointer;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-jump { color: #102119; }
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table.parts {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 .95rem/1.4 var(--sans);
+  margin: .4rem 0 1.25rem;
+}
+table.parts th, table.parts td {
+  text-align: left;
+  padding: .55rem .5rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.parts th {
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+table.parts td.num, table.parts th.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+table.parts tr.active-row td {
+  background: var(--pine-faint);
+  font-weight: 700;
+}
+table.parts tr.active-row.trap-row td {
+  background: var(--red-faint);
+}
+
+.how {
+  font: 400 .96rem/1.6 var(--sans);
+  background: var(--paper);
+  padding: 1.35rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--line);
+  margin-top: 1.75rem;
+}
+.how h2 { margin-top: 0; }
+.how ul { padding-left: 1.25rem; margin: 0 0 .9rem; }
+.how li { margin-bottom: .45rem; }
+.how code {
+  font: 700 .9rem/1.3 ui-monospace, Consolas, monospace;
+  background: var(--ground);
+  padding: .1rem .35rem;
+  border-radius: 3px;
+}
+
+.offer {
+  margin-top: 2rem;
+  background: var(--pine-faint);
+  border-left: 5px solid var(--pine);
+  padding: 1.5rem 1.35rem;
+  border-radius: 4px;
+  font-family: var(--sans);
+}
+.offer h2 {
+  margin-top: 0;
+  color: var(--pine);
+}
+.offer p { margin: 0 0 1rem; }
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+.btn {
+  display: inline-block;
+  background: var(--pine);
+  color: #FFFFFF;
+  text-decoration: none;
+  border: 2px solid var(--pine);
+  font: 700 .98rem/1.1 var(--sans);
+  padding: .85rem 1.25rem;
+  border-radius: 4px;
+}
+.btn-outline {
+  background: var(--paper);
+  color: var(--pine);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn:not(.btn-outline) { color: #102119; }
+}
+
+footer {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 1.1rem 3rem;
+  font: 400 .88rem/1.55 var(--sans);
+  color: var(--ink-soft);
+}
+footer p { margin: 0 0 .55rem; }
+
+@media (max-width: 42rem) {
+  form.sheet, .compare-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .proof, form.sheet { padding: 1.25rem 1rem; }
+}
+@media (max-width: 24rem) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="home">
+    <a href="../">All our free tools</a>
+    <span aria-hidden="true">|</span>
+    <a href="https://2brokeyoopers.com">Back to 2brokeyoopers.com</a>
+  </p>
+
+  <h1>Amazon KDP Paperback Royalty and 50%-Trap Calculator</h1>
+  <p class="lede">Check your exact Amazon.com (US) paperback print cost, direct royalty, Expanded Distribution payout, and minimum list price. Spot the hidden $9.98 vs $9.99 50% royalty cliff before you publish. Everything runs privately in your browser.</p>
+
+  <div class="presets" aria-label="Quick book examples">
+    <span>Try an example:</span>
+    <button type="button" class="preset-btn" data-ink="bw" data-trim="large" data-pages="108" data-price="9.98">8.5 x 11, 108 pages at $9.98 (Trap)</button>
+    <button type="button" class="preset-btn" data-ink="bw" data-trim="regular" data-pages="108" data-price="10.99">6 x 9, 108 pages at $10.99</button>
+    <button type="button" class="preset-btn" data-ink="bw" data-trim="large" data-pages="132" data-price="9.99">8.5 x 11, 132 pages at $9.99</button>
+    <button type="button" class="preset-btn" data-ink="bw" data-trim="large" data-pages="210" data-price="12.99">8.5 x 11, 210 pages at $12.99</button>
+  </div>
+
+  <form class="sheet" id="calcForm" onsubmit="return false">
+    <div class="field">
+      <label for="inkType">Interior Ink and Paper</label>
+      <select id="inkType">
+        <option value="bw" selected>Black and White (White or Cream paper)</option>
+        <option value="standard_color">Standard Color (White paper, 72 to 600 pages)</option>
+        <option value="premium_color">Premium Color (White paper, 24 to 828 pages)</option>
+      </select>
+      <small>White and cream black-and-white paper share the same US print cost.</small>
+    </div>
+
+    <div class="field">
+      <label for="trimSize">Trim Size (Regular vs Large)</label>
+      <select id="trimSize">
+        <optgroup label="Regular Trim (6.12 in x 9 in or smaller)">
+          <option value="regular|6 x 9">6 in x 9 in (Regular Trim)</option>
+          <option value="regular|5.5 x 8.5">5.5 in x 8.5 in (Regular Trim)</option>
+          <option value="regular|5 x 8">5 in x 8 in (Regular Trim)</option>
+          <option value="regular|5.25 x 8">5.25 in x 8 in (Regular Trim)</option>
+          <option value="regular|Other Regular">Other Regular Trim (6.12 in x 9 in or smaller)</option>
+        </optgroup>
+        <optgroup label="Large Trim (wider than 6.12 in or taller than 9 in)">
+          <option value="large|8.5 x 11" selected>8.5 in x 11 in (Large Trim)</option>
+          <option value="large|8.25 x 11">8.25 in x 11 in (Large Trim)</option>
+          <option value="large|8.5 x 8.5">8.5 in x 8.5 in (Large Trim)</option>
+          <option value="large|7 x 10">7 in x 10 in (Large Trim)</option>
+          <option value="large|7.5 x 9.25">7.5 in x 9.25 in (Large Trim)</option>
+          <option value="large|6.14 x 9.21">6.14 in x 9.21 in (Large Trim)</option>
+          <option value="large|Other Large">Other Large Trim (wider than 6.12 in or taller than 9 in)</option>
+        </optgroup>
+      </select>
+      <small>Books wider than 6.12 in or taller than 9 in use KDP Large Trim pricing.</small>
+    </div>
+
+    <div class="field">
+      <label for="pages">Page Count</label>
+      <input type="number" id="pages" min="24" max="828" step="1" value="108" inputmode="numeric">
+      <small>Black and White flat cost covers 24 to 108 pages. Per-page pricing starts at 110+ pages.</small>
+    </div>
+
+    <div class="field">
+      <label for="listPrice">Your US List Price (Amazon.com USD)</label>
+      <div class="price-wrap">
+        <span aria-hidden="true">$</span>
+        <input type="number" id="listPrice" min="0.01" max="250" step="0.01" value="9.98" inputmode="decimal">
+      </div>
+      <small>Under $9.99 earns 50% royalty. $9.99 and up earns 60% royalty.</small>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite"></section>
+
+  <section class="how" aria-label="US KDP Formulas Used">
+    <h2>Exact US Amazon.com KDP Formulas Used</h2>
+    <ul>
+      <li><strong>Black and White, Regular Trim (6.12 in x 9 in or smaller):</strong> 24 to 108 pages = flat <code>$2.30</code>. 110+ pages = <code>$1.00 + ($0.012 x pages)</code>.</li>
+      <li><strong>Black and White, Large Trim (wider than 6.12 in or taller than 9 in, like 8.5 x 11):</strong> 24 to 108 pages = flat <code>$2.84</code>. 110+ pages = <code>$1.00 + ($0.017 x pages)</code>.</li>
+      <li><strong>Standard Color (72 to 600 pages):</strong> Regular = <code>$1.00 + ($0.0255 x pages)</code>. Large = <code>$1.00 + ($0.0402 x pages)</code>.</li>
+      <li><strong>Premium Color (24 to 828 pages):</strong> 24 to 40 pages = flat <code>$3.60</code> (Regular) or <code>$4.20</code> (Large). 42+ pages = <code>$1.00 + ($0.065 x pages)</code> (Regular) or <code>$1.00 + ($0.080 x pages)</code> (Large).</li>
+      <li><strong>US Paperback Royalty Cliff:</strong> List prices at <code>$9.98</code> or below earn <code>50%</code> minus print cost. List prices at <code>$9.99</code> or higher earn <code>60%</code> minus print cost.</li>
+      <li><strong>Expanded Distribution (US):</strong> Earns <code>40%</code> of list price minus print cost (low-content books are not eligible for Expanded Distribution).</li>
+    </ul>
+    <p style="margin:0; color:var(--ink-soft);"><strong>Please Note:</strong> Rates above reflect US Amazon.com KDP paperback print costs and royalty tiers. Amazon can update print rates or round by one cent on specific books, so always double-check KDP's official Pricing tab and calculator before you publish.</p>
+  </section>
+
+  <section class="offer" aria-label="More KDP Tools from 2 Broke Yoopers">
+    <h2>Build Cleaner KDP Paperbacks Without the Headaches</h2>
+    <p>Explore our KDP Quick Formatter and free KDP manuscript, margin, and cover size tools built by fellow indie publishers in Marquette, Michigan.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://2brokeyoopers.com" target="_blank" rel="noopener">Visit 2brokeyoopers.com</a>
+      <a class="btn btn-outline" href="../cover-calculator/">Free KDP Cover Calculator</a>
+      <a class="btn btn-outline" href="../kdp-check/">Free KDP Manuscript Check</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Thank you for using our free tool. This independent helper is not made by Amazon. Questions or a number that looks off? Email <a href="mailto:2brokeyoopers@gmail.com">2brokeyoopers@gmail.com</a>.</p>
+  <p>More tools, books, and printables at <a href="https://2brokeyoopers.com">2brokeyoopers.com</a>.</p>
+  <p>From 2 Broke Yoopers: affordable products built for fun, function, and honest value.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+
+  function roundCents(n) {
+    return Math.round((n + 1e-9) * 100) / 100;
+  }
+
+  function ceilCents(n) {
+    return Math.ceil((n - 1e-9) * 100) / 100;
+  }
+
+  function fmt(n) {
+    const sign = n < 0 ? "-" : "";
+    return sign + "$" + Math.abs(n).toFixed(2);
+  }
+
+  function toPrintedPages(pages) {
+    return pages % 2 === 1 ? pages + 1 : pages;
+  }
+
+  function calcPrintCost(ink, trimCategory, pages) {
+    const isLarge = trimCategory === "large";
+    const printedPages = toPrintedPages(pages);
+    if (ink === "bw") {
+      if (printedPages <= 108) {
+        return isLarge ? 2.84 : 2.30;
+      }
+      return roundCents(1.00 + printedPages * (isLarge ? 0.017 : 0.012));
+    }
+    if (ink === "standard_color") {
+      return roundCents(1.00 + printedPages * (isLarge ? 0.0402 : 0.0255));
+    }
+    if (ink === "premium_color") {
+      if (printedPages <= 40) {
+        return isLarge ? 4.20 : 3.60;
+      }
+      return roundCents(1.00 + printedPages * (isLarge ? 0.080 : 0.065));
+    }
+    return 0;
+  }
+
+  function calcMinListPrice(printCost) {
+    const minAt50 = ceilCents(printCost / 0.50);
+    if (minAt50 <= 9.98) {
+      return { price: minAt50, rate: 0.50 };
+    }
+    const minAt60 = ceilCents(printCost / 0.60);
+    return { price: Math.max(9.99, minAt60), rate: 0.60 };
+  }
+
+  function calcRoyalty(ink, trimCategory, pages, listPrice) {
+    const printedPages = toPrintedPages(pages);
+    const isOddPages = pages % 2 === 1;
+    const printCost = calcPrintCost(ink, trimCategory, printedPages);
+    const rate = listPrice < 9.99 ? 0.50 : 0.60;
+    const isTrap = listPrice < 9.99;
+    const directRaw = roundCents(listPrice * rate - printCost);
+    const directRoyalty = Math.max(0, directRaw);
+    const expandedRaw = roundCents(listPrice * 0.40 - printCost);
+    const expandedRoyalty = Math.max(0, expandedRaw);
+    const minDirect = calcMinListPrice(printCost);
+    const minExpanded = ceilCents(printCost / 0.40);
+    const belowMin = listPrice + 1e-9 < minDirect.price;
+
+    const at999Raw = roundCents(9.99 * 0.60 - printCost);
+    const at999Royalty = Math.max(0, at999Raw);
+    const at999Expanded = Math.max(0, roundCents(9.99 * 0.40 - printCost));
+
+    return {
+      ink: ink,
+      trimCategory: trimCategory,
+      pages: pages,
+      printedPages: printedPages,
+      isOddPages: isOddPages,
+      listPrice: listPrice,
+      printCost: printCost,
+      rate: rate,
+      isTrap: isTrap,
+      directRaw: directRaw,
+      directRoyalty: directRoyalty,
+      expandedRaw: expandedRaw,
+      expandedRoyalty: expandedRoyalty,
+      minDirectPrice: minDirect.price,
+      minDirectRate: minDirect.rate,
+      minExpandedPrice: minExpanded,
+      belowMin: belowMin,
+      at999Royalty: at999Royalty,
+      at999Expanded: at999Expanded,
+      at999Valid: 9.99 + 1e-9 >= minDirect.price
+    };
+  }
+
+  function validatePages(ink, pages) {
+    const limits = {
+      bw: { min: 24, max: 828, label: "Black and White" },
+      standard_color: { min: 72, max: 600, label: "Standard Color" },
+      premium_color: { min: 24, max: 828, label: "Premium Color" }
+    };
+    const lim = limits[ink] || limits.bw;
+    const printedPages = toPrintedPages(pages);
+    const problems = [];
+    if (!Number.isFinite(pages) || pages < lim.min || printedPages > lim.max) {
+      problems.push(lim.label + " paperbacks on KDP require between " + lim.min + " and " + lim.max + " pages.");
+    }
+    return problems;
+  }
+
+  function copiesFor100(royalty) {
+    if (royalty <= 0) return "Cannot earn $100";
+    return Math.ceil(100 / royalty) + " copies";
+  }
+
+  function render() {
+    const ink = $("inkType").value;
+    const trimParts = $("trimSize").value.split("|");
+    const trimCategory = trimParts[0];
+    const trimLabel = trimParts[1];
+    const pages = Math.floor(Number($("pages").value));
+    const listPrice = Number($("listPrice").value);
+    const out = $("result");
+
+    if (!(pages >= 1)) {
+      out.innerHTML = '<div class="proof"><p class="warn-note stop">Please enter a whole-number page count.</p></div>';
+      return;
+    }
+    if (!(listPrice > 0)) {
+      out.innerHTML = '<div class="proof"><p class="warn-note stop">Please enter a US list price greater than $0.00.</p></div>';
+      return;
+    }
+
+    const r = calcRoyalty(ink, trimCategory, pages, listPrice);
+    const pageProblems = validatePages(ink, pages);
+
+    let html = '<div class="proof' + (r.isTrap ? ' trap-border' : '') + '">';
+
+    pageProblems.forEach((msg) => {
+      html += '<div class="warn-note stop"><strong>Page Count Limit:</strong> ' + msg + '</div>';
+    });
+    if (r.isOddPages) {
+      html += '<div class="warn-note"><strong>Even Page Count Adjustment:</strong> Amazon KDP prints paperbacks in even page counts, so an odd manuscript automatically gets 1 blank page added (' + pages + ' -> ' + r.printedPages + ' printed pages). Your print cost below uses ' + r.printedPages + ' printed pages.</div>';
+    }
+    if (r.belowMin) {
+      html += '<div class="warn-note stop"><strong>Below KDP Minimum List Price:</strong> At ' + fmt(r.listPrice) + ', your royalty does not cover the ' + fmt(r.printCost) + ' print cost. KDP requires at least <strong>' + fmt(r.minDirectPrice) + '</strong> for this book.</div>';
+    }
+
+    if (r.isTrap) {
+      const gain = roundCents(r.at999Royalty - r.directRoyalty);
+      const priceDiff = roundCents(9.99 - r.listPrice);
+      const mult = r.directRoyalty > 0 ? (r.at999Royalty / r.directRoyalty).toFixed(2) + "x" : "instant profit";
+      html += '<div class="trap-alert">';
+      html += '<strong class="trap-title">50% Royalty Trap Warning: Your price (' + fmt(r.listPrice) + ') is under $9.99</strong>';
+      html += '<p>On Amazon.com, pricing at $9.98 or below drops your KDP royalty rate from <strong>60% down to 50%</strong>.</p>';
+      if (r.at999Valid) {
+        html += '<p>Raising your price by just <strong>' + fmt(priceDiff) + '</strong> to <strong>$9.99</strong> jumps your profit from <strong>' + fmt(r.directRoyalty) + '</strong> to <strong>' + fmt(r.at999Royalty) + ' per copy</strong> (+' + fmt(gain) + ' extra per book, ' + mult + ').</p>';
+      }
+      html += '</div>';
+    } else {
+      html += '<div class="ok-alert"><strong>Full 60% Royalty Rate Active:</strong> Your ' + fmt(r.listPrice) + ' list price clears Amazon US\'s $9.99 cliff and earns the full 60% direct paperback royalty rate.</div>';
+    }
+
+    const pageSub = r.isOddPages ? (pages + ' -> ' + r.printedPages + ' printed pages') : (pages + ' pages');
+    html += '<div class="kpi-grid">';
+    html += '<div class="kpi"><div class="kpi-label">US Print Cost</div><div class="kpi-val">' + fmt(r.printCost) + '</div><div class="kpi-sub">' + pageSub + ', ' + trimLabel + '</div></div>';
+    html += '<div class="kpi ' + (r.isTrap || r.belowMin ? 'danger' : 'highlight') + '"><div class="kpi-label">Direct Royalty (' + Math.round(r.rate * 100) + '%)</div><div class="kpi-val">' + fmt(r.directRoyalty) + '</div><div class="kpi-sub">' + (r.belowMin ? 'Below minimum price' : copiesFor100(r.directRoyalty) + ' to make $100') + '</div></div>';
+    html += '<div class="kpi"><div class="kpi-label">Expanded Distribution (40%)</div><div class="kpi-val">' + fmt(r.expandedRoyalty) + '</div><div class="kpi-sub">' + (r.expandedRaw > 0 ? 'Eligible non-low-content' : 'Needs ' + fmt(r.minExpandedPrice) + '+ to pay') + '</div></div>';
+    html += '<div class="kpi"><div class="kpi-label">Minimum List Price</div><div class="kpi-val">' + fmt(r.minDirectPrice) + '</div><div class="kpi-sub">Expanded minimum: ' + fmt(r.minExpandedPrice) + '</div></div>';
+    html += '</div>';
+
+    if (r.isTrap && r.at999Valid) {
+      const gain = roundCents(r.at999Royalty - r.directRoyalty);
+      const priceDiff = roundCents(9.99 - r.listPrice);
+      html += '<h2 style="margin-top:.5rem;">Side-by-Side: Your Price vs Clearing the $9.99 Cliff</h2>';
+      html += '<div class="compare-grid">';
+      html += '<div class="cmp-card bad">';
+      html += '<p class="cmp-kicker">At Your Price (' + fmt(r.listPrice) + ') | 50% Rate</p>';
+      html += '<p class="cmp-big">' + fmt(r.directRoyalty) + ' / copy</p>';
+      html += '<ul class="cmp-list">';
+      html += '<li>Amazon share + print cost: ' + fmt(roundCents(r.listPrice - r.directRoyalty)) + '</li>';
+      html += '<li>Expanded Distribution (40%): ' + fmt(r.expandedRoyalty) + ' / copy</li>';
+      html += '<li>Copies needed to earn $100: ' + copiesFor100(r.directRoyalty) + '</li>';
+      html += '</ul></div>';
+
+      html += '<div class="cmp-card good">';
+      html += '<p class="cmp-kicker">At $9.99 (Clears 50% Cliff) | 60% Rate</p>';
+      html += '<p class="cmp-big">' + fmt(r.at999Royalty) + ' / copy</p>';
+      html += '<ul class="cmp-list">';
+      html += '<li>Extra profit for +' + fmt(priceDiff) + ' list price: <strong>+' + fmt(gain) + ' / copy</strong></li>';
+      html += '<li>Expanded Distribution (40%): ' + fmt(r.at999Expanded) + ' / copy</li>';
+      html += '<li>Copies needed to earn $100: ' + copiesFor100(r.at999Royalty) + '</li>';
+      html += '</ul>';
+      html += '<button type="button" class="btn-jump" id="btnJump999">Switch My Price to $9.99</button>';
+      html += '</div></div>';
+    }
+
+    const ladderPrices = [9.98, 9.99, 10.99, 11.99, 12.99, 14.99, 16.99];
+    html += '<h2>Quick US Price Comparison Ladder</h2>';
+    html += '<div class="table-wrap"><table class="parts"><thead><tr><th>US List Price</th><th>Rate</th><th class="num">Print Cost</th><th class="num">Direct Royalty</th><th class="num">Expanded Distribution (40%)</th></tr></thead><tbody>';
+    ladderPrices.forEach((p) => {
+      const row = calcRoyalty(ink, trimCategory, pages, p);
+      const isCurrent = Math.abs(p - listPrice) < 0.005;
+      const rowCls = isCurrent ? (row.isTrap ? ' class="active-row trap-row"' : ' class="active-row"') : '';
+      html += '<tr' + rowCls + '>';
+      html += '<td>' + fmt(p) + (p === 9.98 ? ' (50% trap)' : (p === 9.99 ? ' (60% cliff)' : '')) + '</td>';
+      html += '<td>' + Math.round(row.rate * 100) + '%</td>';
+      html += '<td class="num">' + fmt(row.printCost) + '</td>';
+      html += '<td class="num">' + (row.belowMin ? 'Below minimum' : fmt(row.directRoyalty)) + '</td>';
+      html += '<td class="num">' + (row.expandedRaw > 0 ? fmt(row.expandedRoyalty) : '$0.00') + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '</div>';
+
+    out.innerHTML = html;
+    const jumpBtn = $("btnJump999");
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", () => {
+        $("listPrice").value = "9.99";
+        render();
+      });
+    }
+  }
+
+  ["inkType", "trimSize"].forEach((id) => $(id).addEventListener("change", render));
+  ["pages", "listPrice"].forEach((id) => $(id).addEventListener("input", render));
+
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $("inkType").value = btn.dataset.ink;
+      const targetTrim = btn.dataset.trim === "large" ? "large|8.5 x 11" : "regular|6 x 9";
+      $("trimSize").value = targetTrim;
+      $("pages").value = btn.dataset.pages;
+      $("listPrice").value = btn.dataset.price;
+      render();
+    });
+  });
+
+  window.__kdpCalc = {
+    toPrintedPages: toPrintedPages,
+    calcPrintCost: calcPrintCost,
+    calcRoyalty: calcRoyalty,
+    calcMinListPrice: calcMinListPrice
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

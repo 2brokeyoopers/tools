@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Printable Emergency Fridge Card and Medication List Generator | 2 Broke Yoopers</title>
+<meta name="description" content="Create and print a free, large-print 1-page Emergency Fridge Card and Medication List right in your browser. 100% private on your device with zero accounts or tracking.">
+<style>
+:root {
+  --ground: #E9EEF5;
+  --paper: #FFFFFF;
+  --ink: #1C2430;
+  --ink-soft: #465263;
+  --blue: #2B5DA8;
+  --blue-faint: #DCE7F7;
+  --red: #B82621;
+  --red-faint: #FBE9E8;
+  --amber: #8F5808;
+  --amber-faint: #FDF3E1;
+  --pine: #245B40;
+  --pine-faint: #DDEDE4;
+  --line: #CBD6E4;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #141A22;
+    --paper: #1D2530;
+    --ink: #EDF1F6;
+    --ink-soft: #B2BDCC;
+    --blue: #83AEEC;
+    --blue-faint: #25344A;
+    --red: #F4837C;
+    --red-faint: #3A2022;
+    --amber: #E9B45A;
+    --amber-faint: #382B16;
+    --pine: #7CC59F;
+    --pine-faint: #1C3528;
+    --line: #324052;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.08rem/1.6 var(--sans);
+}
+main {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 2rem 1.1rem 3.25rem;
+}
+.home {
+  font: 600 .95rem/1.4 var(--sans);
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.2rem;
+}
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+h1 {
+  font: 700 clamp(1.95rem, 5vw, 2.85rem)/1.12 var(--serif);
+  margin: 0 0 .8rem;
+  letter-spacing: -0.01em;
+}
+.lede {
+  font: 400 1.12rem/1.6 var(--serif);
+  color: var(--ink-soft);
+  margin: 0 0 1.4rem;
+  max-width: 44rem;
+}
+.privacy-banner {
+  background: var(--pine-faint);
+  border-left: 5px solid var(--pine);
+  padding: 1rem 1.15rem;
+  border-radius: 4px;
+  margin: 0 0 1rem;
+}
+.privacy-banner strong {
+  display: block;
+  color: var(--pine);
+  font-size: 1.06rem;
+  margin-bottom: .2rem;
+}
+.privacy-banner p {
+  margin: 0;
+  font-size: .98rem;
+}
+.security-note {
+  background: var(--amber-faint);
+  border-left: 5px solid var(--amber);
+  padding: .85rem 1.1rem;
+  border-radius: 4px;
+  margin: 0 0 1.5rem;
+  font-size: .98rem;
+}
+.security-note strong { color: var(--amber); }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  align-items: center;
+  margin: 0 0 1.25rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 3.1rem;
+  padding: .8rem 1.35rem;
+  border-radius: 5px;
+  font: 700 1.02rem/1.15 var(--sans);
+  cursor: pointer;
+  border: 2px solid transparent;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--pine);
+  color: #FFFFFF;
+}
+.btn-secondary {
+  background: var(--paper);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.btn-quiet {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary { color: #102119; }
+}
+.status-msg {
+  font-size: .95rem;
+  color: var(--pine);
+  font-weight: 600;
+  min-height: 1.4em;
+  margin: 0 0 1rem;
+}
+
+.sheet {
+  background: var(--paper);
+  border-top: 5px solid var(--blue);
+  padding: 1.6rem 1.4rem;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+}
+.section-head {
+  font: 700 1.25rem/1.3 var(--serif);
+  margin: 1.85rem 0 .85rem;
+  padding-bottom: .4rem;
+  border-bottom: 2px solid var(--line);
+  color: var(--ink);
+}
+.section-head:first-child { margin-top: 0; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.15rem;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 1rem 1.1rem;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  margin-bottom: .9rem;
+  min-width: 0;
+}
+.field label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.field small {
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: .68rem .8rem;
+  font: 400 1.06rem/1.35 var(--sans);
+  color: var(--ink);
+  background: var(--ground);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+}
+textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: .6rem;
+  margin-bottom: 1rem;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 3rem;
+  padding: .55rem .8rem;
+  background: var(--ground);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: .98rem;
+}
+.check-item:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue-faint);
+}
+.check-item.alert-item:has(input:checked) {
+  border-color: var(--red);
+  background: var(--red-faint);
+}
+.check-item input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  flex: none;
+  accent-color: var(--blue);
+}
+.check-item.alert-item input { accent-color: var(--red); }
+
+.contact-card {
+  background: var(--ground);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.contact-card h3 {
+  margin: 0 0 .7rem;
+  font: 700 1.05rem/1.3 var(--sans);
+  color: var(--blue);
+}
+
+.meds-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  margin: 1.85rem 0 .75rem;
+  padding-bottom: .4rem;
+  border-bottom: 2px solid var(--line);
+}
+.meds-header h2 {
+  font: 700 1.25rem/1.3 var(--serif);
+  margin: 0;
+}
+.med-count {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.med-row {
+  display: grid;
+  grid-template-columns: 1.45fr .95fr 1fr 1.15fr auto;
+  gap: .6rem;
+  align-items: end;
+  padding: .75rem;
+  margin-bottom: .65rem;
+  background: var(--ground);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+}
+.med-row .field { margin-bottom: 0; }
+.med-row label { font-size: .88rem; }
+.med-row input { min-height: 2.75rem; font-size: 1rem; padding: .5rem .65rem; background: var(--paper); }
+.btn-remove {
+  min-height: 2.75rem;
+  padding: .45rem .8rem;
+  border: 1.5px solid var(--red);
+  background: var(--paper);
+  color: var(--red);
+  border-radius: 4px;
+  font: 700 .9rem/1 var(--sans);
+  cursor: pointer;
+}
+.med-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+  margin: .75rem 0 1.25rem;
+}
+
+.preview-section {
+  margin-top: 2.25rem;
+}
+.preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  margin-bottom: .8rem;
+}
+.preview-head h2 {
+  font: 700 1.45rem/1.25 var(--serif);
+  margin: 0;
+}
+.preview-head p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .96rem;
+}
+
+/* Printable 1-page card preview on screen */
+#print-card {
+  background: #FFFFFF;
+  color: #111111;
+  border: 2px solid #111111;
+  padding: 1.2rem 1.3rem;
+  border-radius: 2px;
+  font: 400 14.5px/1.35 Arial, Helvetica, sans-serif;
+}
+.pc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 3px solid #111111;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+.pc-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.1;
+}
+.pc-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 2px 0 0;
+  color: #222222;
+}
+.pc-updated {
+  font-size: 11.5px;
+  text-align: right;
+  white-space: nowrap;
+}
+.pc-id-grid {
+  display: grid;
+  grid-template-columns: 2.1fr 1.1fr .9fr 1.6fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pc-box {
+  border: 1.5px solid #111111;
+  padding: 5px 7px;
+}
+.pc-box-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #333333;
+  margin-bottom: 2px;
+}
+.pc-box-val {
+  font-size: 14.5px;
+  font-weight: 700;
+  min-height: 1.25em;
+  word-break: break-word;
+}
+.pc-allergy-box {
+  border: 2.5px solid #111111;
+  background: #F4F4F4;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+.pc-allergy-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.pc-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pc-badge {
+  display: inline-block;
+  border: 1.5px solid #111111;
+  background: #FFFFFF;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.pc-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.pc-section-bar {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 1.5px solid #111111;
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+.pc-line {
+  font-size: 13px;
+  margin: 2px 0;
+  word-break: break-word;
+}
+.pc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px;
+  table-layout: fixed;
+}
+.pc-table th, .pc-table td {
+  border: 1px solid #111111;
+  padding: 3.5px 6px;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.25;
+  vertical-align: top;
+  word-break: break-word;
+}
+.pc-table th {
+  background: #EEEEEE;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.pc-table tr:nth-child(even) td {
+  background: #FAFAFA;
+}
+.pc-binder-box {
+  border: 1.5px solid #111111;
+  padding: 5px 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.pc-footnote {
+  font-size: 10px;
+  color: #333333;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.notice-box {
+  margin-top: 1.75rem;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  padding: 1.1rem 1.25rem;
+  border-radius: 4px;
+  font-size: .96rem;
+  color: var(--ink-soft);
+}
+.notice-box strong { color: var(--ink); }
+
+.offer {
+  margin-top: 2rem;
+  background: var(--pine-faint);
+  border-left: 5px solid var(--pine);
+  padding: 1.5rem 1.35rem;
+  border-radius: 4px;
+}
+.offer h2 {
+  font: 700 1.35rem/1.3 var(--serif);
+  margin: 0 0 .55rem;
+  color: var(--pine);
+}
+.offer p {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+}
+
+footer {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 0 1.1rem 3rem;
+  font-size: .92rem;
+  color: var(--ink-soft);
+}
+footer p { margin: 0 0 .55rem; }
+
+@media (max-width: 44rem) {
+  .grid-2, .grid-3, .pc-id-grid, .pc-two-col { grid-template-columns: 1fr; }
+  .med-row { grid-template-columns: 1fr; }
+  .med-row .btn-remove { grid-column: 1 / -1; }
+  .sheet { padding: 1.2rem 1rem; }
+  .toolbar .btn { width: 100%; }
+  #print-card { padding: .85rem; }
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.5in;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .no-print, footer, .offer, .notice-box, .preview-head, .sheet, .toolbar, .status-msg, .privacy-banner, .security-note, .home, h1, .lede {
+    display: none !important;
+  }
+  .preview-section {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #print-card {
+    border: 2px solid #000000 !important;
+    padding: 0.16in 0.2in !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    font-size: 10.5pt !important;
+    line-height: 1.25 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .pc-header { padding-bottom: 5px; margin-bottom: 6px; border-bottom: 2.5px solid #000000; }
+  .pc-title { font-size: 15.5pt !important; color: #000000 !important; }
+  .pc-sub { font-size: 8.5pt !important; color: #000000 !important; }
+  .pc-updated { font-size: 8.5pt !important; color: #000000 !important; }
+  .pc-id-grid { grid-template-columns: 2.1fr 1.1fr .9fr 1.6fr !important; gap: 5px !important; margin-bottom: 6px !important; }
+  .pc-two-col { grid-template-columns: 1fr 1fr !important; gap: 6px !important; margin-bottom: 6px !important; }
+  .pc-box { border: 1.25px solid #000000 !important; padding: 4px 6px !important; }
+  .pc-box-label { font-size: 7.5pt !important; color: #000000 !important; }
+  .pc-box-val { font-size: 10.5pt !important; color: #000000 !important; }
+  .pc-allergy-box { border: 2px solid #000000 !important; background: #F2F2F2 !important; padding: 5px 7px !important; margin-bottom: 6px !important; }
+  .pc-badge { border: 1.25px solid #000000 !important; font-size: 8pt !important; color: #000000 !important; }
+  .pc-section-bar { font-size: 8.5pt !important; border-bottom: 1.25px solid #000000 !important; }
+  .pc-line { font-size: 9.5pt !important; margin: 1.5px 0 !important; color: #000000 !important; }
+  .pc-table { margin-bottom: 6px !important; }
+  .pc-table th { font-size: 8pt !important; padding: 3px 5px !important; background: #EAEAEA !important; border: 1px solid #000000 !important; color: #000000 !important; }
+  .pc-table td { font-size: 9pt !important; padding: 2.5px 5px !important; border: 1px solid #000000 !important; color: #000000 !important; }
+  .pc-binder-box { border: 1.25px solid #000000 !important; padding: 4px 7px !important; margin-bottom: 5px !important; font-size: 9.5pt !important; }
+  .pc-footnote { font-size: 7.5pt !important; color: #000000 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="home no-print">
+    <a href="../">All our free tools</a>
+    <span aria-hidden="true">|</span>
+    <a href="https://2brokeyoopers.com">Back to 2brokeyoopers.com</a>
+  </p>
+
+  <h1 class="no-print">Free Printable Emergency Fridge Card and Medication List</h1>
+  <p class="lede no-print">Type your details in plain large print, preview your clean 1-page sheet, and print or save it as a black-and-white PDF for the refrigerator door or wallet.</p>
+
+  <div class="privacy-banner no-print" role="note">
+    <strong>100% Private on Your Device</strong>
+    <p>Everything stays on your device. Zero accounts, zero tracking, zero data sent anywhere. Even works offline after the page loads.</p>
+  </div>
+
+  <div class="security-note no-print" role="note">
+    <strong>Privacy Reminder:</strong> Never enter Social Security numbers, passwords, bank PINs, or full insurance or account numbers on a fridge card. Keep only the basics that first responders and family helpers need right away.
+  </div>
+
+  <div class="toolbar no-print">
+    <button type="button" class="btn btn-primary" id="btnPrintTop">Print / Save as 1-Page PDF</button>
+    <button type="button" class="btn btn-secondary" id="btnSample">Fill Sample Example</button>
+    <button type="button" class="btn btn-quiet" id="btnClear">Clear All</button>
+  </div>
+  <p class="status-msg no-print" id="statusMsg" role="status" aria-live="polite"></p>
+
+  <form class="sheet no-print" id="cardForm" onsubmit="return false" autocomplete="off">
+    <h2 class="section-head">1. Person and Emergency Basics</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Example: Margaret Ann Anderson">
+      </div>
+      <div class="field">
+        <label for="dob">Date of Birth</label>
+        <input type="text" id="dob" placeholder="Example: 04/18/1948">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="bloodType">Blood Type</label>
+        <select id="bloodType">
+          <option value="Unknown / Not Listed">Unknown / Not Listed</option>
+          <option value="O+">O Positive (O+)</option>
+          <option value="O-">O Negative (O-)</option>
+          <option value="A+">A Positive (A+)</option>
+          <option value="A-">A Negative (A-)</option>
+          <option value="B+">B Positive (B+)</option>
+          <option value="B-">B Negative (B-)</option>
+          <option value="AB+">AB Positive (AB+)</option>
+          <option value="AB-">AB Negative (AB-)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="hospital">Preferred Hospital</label>
+        <input type="text" id="hospital" placeholder="Example: UP Health System Marquette">
+      </div>
+    </div>
+
+    <h2 class="section-head">2. Critical Allergies</h2>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" id="chkNkda"><span>No Known Drug Allergies</span></label>
+      <label class="check-item alert-item"><input type="checkbox" id="chkEpipen"><span>Carries EpiPen</span></label>
+    </div>
+    <div class="field">
+      <label for="allergies">Critical Drug, Food, Latex, or Insect Allergies</label>
+      <textarea id="allergies" placeholder="List medication, food, or sting allergies and what happens (example: Penicillin gives hives, Peanuts cause swelling)"></textarea>
+    </div>
+
+    <h2 class="section-head">3. Key Medical Conditions and Implanted Devices</h2>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" id="chkPacemaker"><span>Pacemaker / ICD</span></label>
+      <label class="check-item"><input type="checkbox" id="chkBloodThinners"><span>Blood Thinners</span></label>
+      <label class="check-item"><input type="checkbox" id="chkDiabetes"><span>Diabetes</span></label>
+      <label class="check-item"><input type="checkbox" id="chkHearingAids"><span>Hearing Aids</span></label>
+      <label class="check-item"><input type="checkbox" id="chkOxygen"><span>Oxygen</span></label>
+    </div>
+    <div class="field">
+      <label for="conditionsNotes">Other Key Conditions, Implants, or Care Notes</label>
+      <textarea id="conditionsNotes" placeholder="Example: High blood pressure, left knee replacement, hard of hearing in left ear"></textarea>
+    </div>
+
+    <h2 class="section-head">4. Primary Doctor and Pharmacy</h2>
+    <div class="grid-3">
+      <div class="field">
+        <label for="doctorName">Primary Doctor</label>
+        <input type="text" id="doctorName" placeholder="Example: Dr. James Miller">
+      </div>
+      <div class="field">
+        <label for="doctorPhone">Doctor Phone</label>
+        <input type="tel" id="doctorPhone" placeholder="Example: (906) 555-0142">
+      </div>
+      <div class="field">
+        <label for="pharmacy">Pharmacy Name and Phone</label>
+        <input type="text" id="pharmacy" placeholder="Example: Superior Rx (906) 555-0199">
+      </div>
+    </div>
+
+    <h2 class="section-head">5. Two Emergency Contacts</h2>
+    <div class="contact-card">
+      <h3>Emergency Contact 1</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label for="c1Name">Name</label>
+          <input type="text" id="c1Name" placeholder="Example: Sarah Anderson">
+        </div>
+        <div class="field">
+          <label for="c1Rel">Relationship</label>
+          <input type="text" id="c1Rel" placeholder="Example: Daughter">
+        </div>
+        <div class="field">
+          <label for="c1Phone">Phone Number</label>
+          <input type="tel" id="c1Phone" placeholder="Example: (906) 555-0118">
+        </div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3>Emergency Contact 2</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label for="c2Name">Name</label>
+          <input type="text" id="c2Name" placeholder="Example: David Anderson">
+        </div>
+        <div class="field">
+          <label for="c2Rel">Relationship</label>
+          <input type="text" id="c2Rel" placeholder="Example: Son">
+        </div>
+        <div class="field">
+          <label for="c2Phone">Phone Number</label>
+          <input type="tel" id="c2Phone" placeholder="Example: (906) 555-0174">
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-header">
+      <h2>6. Current Medication List (Up to 12)</h2>
+      <span class="med-count" id="medCountLabel">0 of 12 medications</span>
+    </div>
+    <div id="medRows"></div>
+    <div class="med-actions">
+      <button type="button" class="btn btn-secondary" id="btnAddMed">Add Another Medication</button>
+      <small id="medLimitNote">Include prescriptions, daily vitamins, and blood thinners.</small>
+    </div>
+
+    <h2 class="section-head">7. Master Binder Location and Update Date</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label for="binderLocation">Where Master Emergency Binder Is Kept</label>
+        <input type="text" id="binderLocation" placeholder="Example: Top shelf of hallway closet in the red binder">
+      </div>
+      <div class="field">
+        <label for="updatedDate">Last Updated Date</label>
+        <input type="text" id="updatedDate" placeholder="Example: December 2026">
+      </div>
+    </div>
+
+    <div class="toolbar" style="margin-top:1.1rem; margin-bottom:0;">
+      <button type="button" class="btn btn-primary" id="btnPrintBottom">Print / Save as 1-Page PDF</button>
+    </div>
+  </form>
+
+  <section class="preview-section" aria-label="Printable Emergency Fridge Card Preview">
+    <div class="preview-head no-print">
+      <h2>Live 1-Page Print Preview</h2>
+      <p>Formatted for crisp black-and-white US Letter (8.5 x 11 in) ink-saver printing with 0.5 in margins.</p>
+    </div>
+
+    <div id="print-card">
+      <div class="pc-header">
+        <div>
+          <p class="pc-title">In Case of Emergency</p>
+          <p class="pc-sub">Emergency Fridge Card and Medication List</p>
+        </div>
+        <div class="pc-updated">
+          <strong>Updated:</strong> <span id="outUpdated">Not dated</span>
+        </div>
+      </div>
+
+      <div class="pc-id-grid">
+        <div class="pc-box">
+          <div class="pc-box-label">Full Name</div>
+          <div class="pc-box-val" id="outName"></div>
+        </div>
+        <div class="pc-box">
+          <div class="pc-box-label">Date of Birth</div>
+          <div class="pc-box-val" id="outDob"></div>
+        </div>
+        <div class="pc-box">
+          <div class="pc-box-label">Blood Type</div>
+          <div class="pc-box-val" id="outBlood"></div>
+        </div>
+        <div class="pc-box">
+          <div class="pc-box-label">Preferred Hospital</div>
+          <div class="pc-box-val" id="outHospital"></div>
+        </div>
+      </div>
+
+      <div class="pc-allergy-box">
+        <div class="pc-allergy-top">
+          <span class="pc-box-label" style="margin:0; font-size:11px;">Critical Allergies</span>
+          <span class="pc-badge-row" id="outAllergyBadges"></span>
+        </div>
+        <div class="pc-box-val" id="outAllergies"></div>
+      </div>
+
+      <div class="pc-two-col">
+        <div class="pc-box">
+          <div class="pc-section-bar">Key Conditions and Devices</div>
+          <div class="pc-badge-row" id="outConditionBadges" style="margin-bottom:4px;"></div>
+          <div class="pc-line" id="outConditionsNotes"></div>
+        </div>
+        <div class="pc-box">
+          <div class="pc-section-bar">Emergency Contacts and Doctor</div>
+          <div class="pc-line"><strong>Contact 1:</strong> <span id="outC1"></span></div>
+          <div class="pc-line"><strong>Contact 2:</strong> <span id="outC2"></span></div>
+          <div class="pc-line"><strong>Primary Doctor:</strong> <span id="outDoctor"></span></div>
+          <div class="pc-line"><strong>Pharmacy:</strong> <span id="outPharmacy"></span></div>
+        </div>
+      </div>
+
+      <table class="pc-table" aria-label="Medication List">
+        <thead>
+          <tr>
+            <th style="width:28%;">Medication Name</th>
+            <th style="width:18%;">Dose</th>
+            <th style="width:24%;">When Taken</th>
+            <th style="width:30%;">Prescribed For</th>
+          </tr>
+        </thead>
+        <tbody id="outMedsBody"></tbody>
+      </table>
+
+      <div class="pc-binder-box">
+        <strong>Where Master Emergency Binder Is Kept:</strong> <span id="outBinder"></span>
+      </div>
+
+      <p class="pc-footnote">Personal reference sheet only. Not medical or legal advice. Never list Social Security numbers, PINs, passwords, or full financial account numbers on a fridge card.</p>
+    </div>
+  </section>
+
+  <section class="notice-box no-print" aria-label="Plain English Notice">
+    <p style="margin:0;"><strong>Plain-English Notice:</strong> This free tool creates a personal household reference sheet only. It does not provide medical advice, diagnosis, treatment, or legal advice, and it does not replace a doctor, pharmacist, or signed healthcare directive. Store your printed sheet in a visible spot for family or responders, and keep full account numbers, passwords, and ID numbers locked away separately.</p>
+  </section>
+
+  <section class="offer no-print" aria-label="Companion Organizers from 2 Broke Yoopers">
+    <h2>Need a Complete Large-Print Organizer for Aging Parents or Caregivers?</h2>
+    <p>Pair your free fridge card with our companion Large Print Emergency Organizer, Caregiver Medical Logbook, and Aging-Parent Fillable Bundles. Built with generous writing lines, clear large print, and privacy-first pages so your household stays calm and organized.</p>
+    <a class="btn btn-primary" href="https://payhip.com/b/HzhfE" target="_blank" rel="noopener">See the 3-Book Aging-Parent Fillable Bundle</a>
+  </section>
+</main>
+
+<footer class="no-print">
+  <p>Thank you for visiting our small Marquette business. Questions or a suggestion? Email <a href="mailto:2brokeyoopers@gmail.com">2brokeyoopers@gmail.com</a>.</p>
+  <p>More books, printables, and free helpers at <a href="https://2brokeyoopers.com">2brokeyoopers.com</a>.</p>
+  <p>From 2 Broke Yoopers: affordable products built for fun, function, and honest value.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const MAX_MEDS = 12;
+  const $ = (id) => document.getElementById(id);
+
+  const medRowsEl = $("medRows");
+  const medCountLabel = $("medCountLabel");
+  const btnAddMed = $("btnAddMed");
+  const statusMsg = $("statusMsg");
+
+  let meds = [
+    { name: "", dose: "", when: "", reason: "" },
+    { name: "", dose: "", when: "", reason: "" },
+    { name: "", dose: "", when: "", reason: "" }
+  ];
+
+  function todayLabel() {
+    const d = new Date();
+    const months = [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+    return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+
+  function clean(val) {
+    return String(val || "").trim();
+  }
+
+  function makeBadge(text) {
+    const span = document.createElement("span");
+    span.className = "pc-badge";
+    span.textContent = text;
+    return span;
+  }
+
+  function renderMedInputs() {
+    medRowsEl.innerHTML = "";
+    meds.forEach((m, idx) => {
+      const row = document.createElement("div");
+      row.className = "med-row";
+
+      const fields = [
+        { key: "name", label: "Medication #" + (idx + 1), ph: "Example: Lisinopril" },
+        { key: "dose", label: "Dose", ph: "Example: 10 mg" },
+        { key: "when", label: "When Taken", ph: "Example: Morning with water" },
+        { key: "reason", label: "Prescribed For", ph: "Example: Blood pressure" }
+      ];
+
+      fields.forEach((f) => {
+        const wrap = document.createElement("div");
+        wrap.className = "field";
+        const lbl = document.createElement("label");
+        const inputId = "med_" + idx + "_" + f.key;
+        lbl.setAttribute("for", inputId);
+        lbl.textContent = f.label;
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.id = inputId;
+        inp.value = m[f.key];
+        inp.placeholder = f.ph;
+        inp.addEventListener("input", () => {
+          meds[idx][f.key] = inp.value;
+          updatePreview();
+        });
+        wrap.appendChild(lbl);
+        wrap.appendChild(inp);
+        row.appendChild(wrap);
+      });
+
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "btn-remove";
+      rm.textContent = "Remove";
+      rm.setAttribute("aria-label", "Remove medication " + (idx + 1));
+      rm.addEventListener("click", () => {
+        if (meds.length > 1) {
+          meds.splice(idx, 1);
+        } else {
+          meds[0] = { name: "", dose: "", when: "", reason: "" };
+        }
+        renderMedInputs();
+        updatePreview();
+      });
+      row.appendChild(rm);
+      medRowsEl.appendChild(row);
+    });
+
+    const filledCount = meds.filter((m) => clean(m.name) || clean(m.dose) || clean(m.when) || clean(m.reason)).length;
+    medCountLabel.textContent = meds.length + " row" + (meds.length === 1 ? "" : "s") + " (" + filledCount + " filled, max " + MAX_MEDS + ")";
+    btnAddMed.disabled = meds.length >= MAX_MEDS;
+  }
+
+  function formatContact(name, rel, phone) {
+    const parts = [];
+    if (clean(name)) {
+      parts.push(clean(name) + (clean(rel) ? " (" + clean(rel) + ")" : ""));
+    }
+    if (clean(phone)) {
+      parts.push(clean(phone));
+    }
+    return parts.length ? parts.join(" | ") : "Not listed";
+  }
+
+  function updatePreview() {
+    $("outUpdated").textContent = clean($("updatedDate").value) || todayLabel();
+    $("outName").textContent = clean($("fullName").value) || "Not entered";
+    $("outDob").textContent = clean($("dob").value) || "Not entered";
+    $("outBlood").textContent = $("bloodType").value || "Unknown / Not Listed";
+    $("outHospital").textContent = clean($("hospital").value) || "Nearest Emergency Room";
+
+    const allergyBadges = $("outAllergyBadges");
+    allergyBadges.innerHTML = "";
+    if ($("chkNkda").checked) allergyBadges.appendChild(makeBadge("No Known Drug Allergies"));
+    if ($("chkEpipen").checked) allergyBadges.appendChild(makeBadge("Carries EpiPen"));
+
+    const allergyText = clean($("allergies").value);
+    if (allergyText) {
+      $("outAllergies").textContent = allergyText;
+    } else if ($("chkNkda").checked) {
+      $("outAllergies").textContent = "No known drug allergies reported.";
+    } else {
+      $("outAllergies").textContent = "None listed";
+    }
+
+    const condBadges = $("outConditionBadges");
+    condBadges.innerHTML = "";
+    const condMap = [
+      ["chkPacemaker", "Pacemaker / ICD"],
+      ["chkBloodThinners", "Blood Thinners"],
+      ["chkDiabetes", "Diabetes"],
+      ["chkHearingAids", "Hearing Aids"],
+      ["chkOxygen", "Oxygen"]
+    ];
+    let anyCond = false;
+    condMap.forEach(([id, label]) => {
+      if ($(id).checked) {
+        condBadges.appendChild(makeBadge(label));
+        anyCond = true;
+      }
+    });
+    const condNotes = clean($("conditionsNotes").value);
+    if (condNotes) {
+      $("outConditionsNotes").textContent = condNotes;
+    } else if (!anyCond) {
+      $("outConditionsNotes").textContent = "None listed";
+    } else {
+      $("outConditionsNotes").textContent = "";
+    }
+
+    $("outC1").textContent = formatContact($("c1Name").value, $("c1Rel").value, $("c1Phone").value);
+    $("outC2").textContent = formatContact($("c2Name").value, $("c2Rel").value, $("c2Phone").value);
+
+    const docName = clean($("doctorName").value);
+    const docPhone = clean($("doctorPhone").value);
+    $("outDoctor").textContent = docName || docPhone
+      ? [docName, docPhone].filter(Boolean).join(" | ")
+      : "Not listed";
+    $("outPharmacy").textContent = clean($("pharmacy").value) || "Not listed";
+
+    const tbody = $("outMedsBody");
+    tbody.innerHTML = "";
+    const activeMeds = meds.filter((m) => clean(m.name) || clean(m.dose) || clean(m.when) || clean(m.reason));
+    const displayRows = activeMeds.length > 0 ? activeMeds : [
+      { name: "", dose: "", when: "", reason: "" },
+      { name: "", dose: "", when: "", reason: "" },
+      { name: "", dose: "", when: "", reason: "" },
+      { name: "", dose: "", when: "", reason: "" }
+    ];
+
+    displayRows.forEach((m) => {
+      const tr = document.createElement("tr");
+      [m.name, m.dose, m.when, m.reason].forEach((val) => {
+        const td = document.createElement("td");
+        td.textContent = clean(val) || "\u00A0";
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+
+    const filledCount = activeMeds.length;
+    medCountLabel.textContent = meds.length + " row" + (meds.length === 1 ? "" : "s") + " (" + filledCount + " filled, max " + MAX_MEDS + ")";
+    $("outBinder").textContent = clean($("binderLocation").value) || "Not listed";
+  }
+
+  function fillSample() {
+    $("fullName").value = "Margaret Ann Anderson";
+    $("dob").value = "04/18/1948";
+    $("bloodType").value = "O+";
+    $("hospital").value = "UP Health System Marquette";
+    $("chkNkda").checked = false;
+    $("chkEpipen").checked = true;
+    $("allergies").value = "Penicillin (severe rash), Bee stings (carries EpiPen in kitchen drawer and purse)";
+    $("chkPacemaker").checked = true;
+    $("chkBloodThinners").checked = true;
+    $("chkDiabetes").checked = false;
+    $("chkHearingAids").checked = true;
+    $("chkOxygen").checked = false;
+    $("conditionsNotes").value = "Atrial fibrillation, high blood pressure, left knee replacement (2021). Wears hearing aids in both ears.";
+    $("doctorName").value = "Dr. James Miller";
+    $("doctorPhone").value = "(906) 555-0142";
+    $("pharmacy").value = "Superior Family Pharmacy (906) 555-0199";
+    $("c1Name").value = "Sarah Anderson";
+    $("c1Rel").value = "Daughter";
+    $("c1Phone").value = "(906) 555-0118";
+    $("c2Name").value = "David Anderson";
+    $("c2Rel").value = "Son";
+    $("c2Phone").value = "(906) 555-0174";
+    $("binderLocation").value = "Hallway coat closet, top shelf, red Large Print Emergency Binder";
+    $("updatedDate").value = todayLabel();
+
+    meds = [
+      { name: "Apixaban (Eliquis)", dose: "5 mg", when: "Morning and evening", reason: "Blood thinner for AFib" },
+      { name: "Lisinopril", dose: "10 mg", when: "Morning with water", reason: "Blood pressure" },
+      { name: "Metoprolol Succinate", dose: "25 mg", when: "Morning with food", reason: "Heart rate control" },
+      { name: "Atorvastatin", dose: "20 mg", when: "Bedtime", reason: "Cholesterol" },
+      { name: "Vitamin D3", dose: "1000 IU", when: "Morning with breakfast", reason: "Bone health supplement" }
+    ];
+    renderMedInputs();
+    updatePreview();
+    statusMsg.textContent = "Sample example filled in. Scroll down to see the 1-page print preview, or click Print / Save as 1-Page PDF.";
+  }
+
+  function clearAll() {
+    $("cardForm").reset();
+    $("updatedDate").value = todayLabel();
+    meds = [
+      { name: "", dose: "", when: "", reason: "" },
+      { name: "", dose: "", when: "", reason: "" },
+      { name: "", dose: "", when: "", reason: "" }
+    ];
+    renderMedInputs();
+    updatePreview();
+    statusMsg.textContent = "All fields cleared. Ready for a fresh fridge card.";
+  }
+
+  btnAddMed.addEventListener("click", () => {
+    if (meds.length < MAX_MEDS) {
+      meds.push({ name: "", dose: "", when: "", reason: "" });
+      renderMedInputs();
+      updatePreview();
+      const lastInput = $("med_" + (meds.length - 1) + "_name");
+      if (lastInput) lastInput.focus();
+    }
+  });
+
+  $("btnSample").addEventListener("click", fillSample);
+  $("btnClear").addEventListener("click", clearAll);
+  $("btnPrintTop").addEventListener("click", () => window.print());
+  $("btnPrintBottom").addEventListener("click", () => window.print());
+
+  const watchedIds = [
+    "fullName", "dob", "bloodType", "hospital",
+    "chkNkda", "chkEpipen", "allergies",
+    "chkPacemaker", "chkBloodThinners", "chkDiabetes", "chkHearingAids", "chkOxygen",
+    "conditionsNotes", "doctorName", "doctorPhone", "pharmacy",
+    "c1Name", "c1Rel", "c1Phone", "c2Name", "c2Rel", "c2Phone",
+    "binderLocation", "updatedDate"
+  ];
+  watchedIds.forEach((id) => {
+    const el = $(id);
+    el.addEventListener("input", updatePreview);
+    el.addEventListener("change", updatePreview);
+  });
+
+  $("updatedDate").value = todayLabel();
+  renderMedInputs();
+  updatePreview();
+
+  const demoParam = new URLSearchParams(window.location.search).get("demo");
+  if (demoParam === "sample") {
+    fillSample();
+  } else if (demoParam === "full12") {
+    fillSample();
+    const extraMeds = [
+      { name: "Levothyroxine", dose: "50 mcg", when: "6:30 AM empty stomach", reason: "Thyroid support" },
+      { name: "Omeprazole", dose: "20 mg", when: "Before breakfast", reason: "Acid reflux" },
+      { name: "Amlodipine", dose: "5 mg", when: "Morning", reason: "Blood pressure" },
+      { name: "Furosemide", dose: "20 mg", when: "Morning", reason: "Fluid retention" },
+      { name: "Potassium Chloride", dose: "10 mEq", when: "With lunch", reason: "Electrolyte balance" },
+      { name: "Calcium Citrate", dose: "500 mg", when: "Evening with dinner", reason: "Bone strength" },
+      { name: "Artificial Tears", dose: "1 drop", when: "As needed", reason: "Dry eyes" }
+    ];
+    meds = meds.concat(extraMeds).slice(0, MAX_MEDS);
+    renderMedInputs();
+    updatePreview();
+  }
+
+  window.__fridgeCard = {
+    fillSample: fillSample,
+    clearAll: clearAll,
+    setMeds: function (list) {
+      meds = list.slice(0, MAX_MEDS);
+      renderMedInputs();
+      updatePreview();
+    }
+  };
+})();
+</script>
+</body>
+</html>

@@ -4,3 +4,7 @@ gift-finder/CHECK RESULTS.txt
 
 # Paid printable: never in this public repo
 yooper-dictionary/printable/*.pdf
+
+# Local verification tests and hub card snippet (not published to GitHub Pages)
+_tests/
+HUB_CARD_SNIPPET.html
