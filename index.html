@@ -23,6 +23,14 @@ p { margin:0 0 1rem; color:var(--soft); }
 a.tool { display:block; background:var(--card); color:var(--ink); text-decoration:none; padding:1.2rem 1.3rem; margin:0 0 1rem; border-left:5px solid var(--pine); }
 a.tool strong { display:block; font-size:1.2rem; color:var(--pine); }
 a.tool:focus-visible { outline:3px solid var(--pine); outline-offset:3px; }
+.shop-box { background:var(--card); border-top:4px solid var(--pine); padding:1.25rem 1.3rem; margin:1.75rem 0 0; }
+.shop-box h2 { font-size:1.25rem; line-height:1.25; margin:0 0 .5rem; color:var(--pine); }
+.shop-box p { margin:0 0 .9rem; color:var(--soft); }
+.shop-links { display:flex; flex-wrap:wrap; gap:.65rem; }
+.shop-btn { display:inline-block; background:var(--pine); color:#FFFFFF; text-decoration:none; padding:.65rem 1rem; border-radius:4px; border:2px solid var(--pine); font:600 .95rem/1.2 system-ui, -apple-system, sans-serif; }
+.shop-btn.alt { background:var(--card); color:var(--pine); }
+@media (prefers-color-scheme: dark) { .shop-btn:not(.alt) { color:#102119; } }
+.shop-btn:focus-visible { outline:3px solid var(--pine); outline-offset:3px; }
 footer { font-size:.9rem; color:var(--soft); margin-top:2rem; }
 footer a { color:var(--pine); }
 </style>
@@ -40,7 +48,15 @@ footer a { color:var(--pine); }
 <a class="tool" href="cover-calculator/"><strong>How big should your book cover be?</strong>Pick your trim size, page count and paper, and get the exact KDP paperback cover size, the spine width and a template to download.</a>
 <a class="tool" href="emergency-fridge-card/"><strong>Emergency Fridge Card and Medication List</strong>Type your emergency contacts, allergies, conditions and up to 12 medications in large print, then print a clean 1-page ink-saver sheet for the fridge. 100% private on your device.</a>
 <a class="tool" href="kdp-royalty-calculator/"><strong>Amazon KDP Paperback Royalty and 50%-Trap Calculator</strong>Check your US paperback print cost, direct royalty, Expanded Distribution payout and minimum list price, and spot the $9.98 vs $9.99 royalty cliff before you publish.</a>
-<footer><p>More shirts, books and printables at <a href="https://2brokeyoopers.com">2brokeyoopers.com</a>.</p><p>From 2 Broke Yoopers: affordable products built for fun, function, and honest value.</p></footer>
+<section class="shop-box" aria-label="2 Broke Yoopers Books and Printables">
+<h2>Explore Our Large Print Books and Instant Printables</h2>
+<p>Love relaxing word searches, large print crosswords, U.P. calendars, and helpful organizers? Everything is made by our two-person small business in Marquette, Michigan. Thank you for visiting!</p>
+<div class="shop-links">
+<a class="shop-btn" href="https://2brokeyoopers.com/#books" target="_blank" rel="noopener">Browse Our Paperback Books</a>
+<a class="shop-btn alt" href="https://2brokeyoopers.com/#shop" target="_blank" rel="noopener">Shop Instant Printables and Gifts</a>
+</div>
+</section>
+<footer><p>Explore our <a href="https://2brokeyoopers.com/#books" target="_blank" rel="noopener">paperback books</a>, <a href="https://2brokeyoopers.com/#shop" target="_blank" rel="noopener">instant printables and gifts</a>, or visit <a href="https://2brokeyoopers.com" target="_blank" rel="noopener">2brokeyoopers.com</a>. Thank you for supporting our small Marquette business!</p><p>From 2 Broke Yoopers: affordable products built for fun, function, and honest value.</p></footer>
 </main>
 </body>
 </html>
